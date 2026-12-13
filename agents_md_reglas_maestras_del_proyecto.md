@@ -1,0 +1,34 @@
+# AGENTS.md — Sistema Automatizado de Gestión de Inventario de Almacén (Creaciones Keyris C.A.)
+
+## 1. Identidad y Contexto del Proyecto
+- **Sistema:** Sistema Automatizado de Gestión de Inventario de Almacén — *Creaciones Keyris C.A.* (Morón, Estado Carabobo, Venezuela).
+- **Autores / Equipo:** Luis Jiménez (desarrollador principal), Félix Bracho y Rusbel Medina.
+- **Propósito:** Proyecto socio-tecnológico universitario (UPTPC) con defensa oral individual de código. **Cada línea generada debe ser clara, didáctica y auditada**, sin magia oculta ni sobreingeniería.
+- **Fuente de verdad arquitectónica:** Los diagramas UML y el Modelo Relacional ubicados en `diagramas/` (Diagrama de Casos de Uso `CU-01` a `CU-12`, Diagrama de Clases, Modelo Relacional en 3FN, Árbol de Navegación y 24 diagramas de Secuencia `DS` y Actividad `DA`).
+
+## 2. Stack Tecnológico Estricto
+- **Backend:** PHP 8.x nativo (prohibido usar Laravel, Symfony o frameworks pesados).
+- **Base de Datos:** MariaDB con conexión exclusiva mediante **PDO** (`utf8mb4`, `ERRMODE_EXCEPTION`, `EMULATE_PREPARES => false`).
+- **Frontend:** HTML5 semántico + **Tailwind CSS** compilado localmente (`assets/css/app.css`, sin depender de CDN externo en producción/defensa) + **JavaScript Vanilla** modular (`// @ts-check` en la cabecera de cada `.js`).
+- **Servidor Local:** Apache `httpd` en Garuda Linux (`http://127.0.0.1/creaciones-keyris/`).
+
+## 3. Protocolo Obligatorio Antes de Crear Carpetas o Código
+1. **Inspección inicial:** Antes de crear la estructura de directorios, lee todos los archivos disponibles en `diagramas/` para alinear exactamente los nombres de tablas, atributos, métodos, roles y módulos con el Árbol de Navegación y los 12 Casos de Uso.
+2. **Estructura modular:** Crea las carpetas siguiendo fielmente el Árbol de Navegación aprobado (no Carta Estructurada) y el Diagrama de Clases.
+3. **Flujo Git:** Trabajar siempre en la rama `avance` (crear si no existe). Nunca ejecutar `git push` sin autorización explícita y mantener `main` intacta.
+
+## 4. Reglas de Negocio Inquebrantables
+- **Moneda:** Todos los costos, precios y valorizaciones se expresan **exclusivamente en Bolívares (`Bs.`)**. Prohibido usar dólares (`$`, `USD`).
+- **Tercera Forma Normal (3FN):** El saldo disponible (`saldo_disponible`) de un material **NO se almacena como columna fija**; se calcula dinámicamente mediante `SUM` sobre `movimientos_inventario` (entradas menos mermas y despachos).
+- **Entradas vs. Mermas (`CU-06`):**
+  - Si `tipo_movimiento === 'Entrada'`: `id_proveedor` es obligatorio (`> 0`).
+  - Si `tipo_movimiento === 'Merma'`: `id_proveedor` debe guardarse como `NULL` y el sistema debe validar previamente que `saldo_disponible >= cantidad`.
+- **Despachos al Taller (`CU-07`):** Validar siempre `saldo_disponible >= cantidad` antes de registrar la salida.
+- **Respaldos (`CU-12`):** Implementar respaldo manual y verificación de respaldo automático diario mediante `mariadb-dump`, validando existencia y tamaño `> 0 bytes` del archivo `.sql` en `backups/`.
+
+## 5. Estándar de Código y Seguridad
+- **Prevención SQLi:** 100% consultas preparadas con PDO (`prepare()` + `execute()`). Prohibido concatenar variables en cadenas SQL.
+- **Prevención XSS:** Escapar toda salida HTML con una función helper `e($valor)` (`htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`).
+- **Prevención CSRF:** Token `$_SESSION['csrf_token']` validado en todo formulario `POST`.
+- **Patrón PRG:** Todo procesamiento `POST` exitoso debe redirigir con `header('Location: ...')` y mensajes flash en sesión (`POST-Redirect-GET`).
+- **Comentarios didácticos:** Comentar en español el propósito de cada bloque lógico y consulta SQL para facilitar el estudio y la defensa oral.
