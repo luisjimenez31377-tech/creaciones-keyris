@@ -6,18 +6,25 @@
 - **Integridad Referencial:** Todas las llaves foráneas (`FK`) deben declararse explícitamente con `ON UPDATE CASCADE` y `ON DELETE RESTRICT` para proteger la trazabilidad histórica del inventario.
 - **Cálculo de Existencias:** Crear una función centralizada `obtenerSaldoMaterial(PDO $pdo, int $idMaterial): float` que calcule `SUM(entradas) - SUM(mermas + despachos)` directamente desde `movimientos_inventario`.
 
-## 2. Mapeo de los 12 Casos de Uso (`CU-01` a `CU-12`)
-Antigravity debe mapear cada caso de uso de `diagramas_correciones/` con su respectiva vista y controlador/procesador PHP:
-- **Gestión de Acceso y Usuarios (`CU-01` a `CU-03`):** Inicio de sesión con `password_hash()` / `password_verify()`, gestión de usuarios y control de roles (*Administrador* vs. *Almacenista*).
-- **Catálogos Base (`CU-04`, `CU-05`):** Gestión de materiales/insumos textiles, categorías, unidades de medida, stock mínimo, ubicaciones físicas en almacén y proveedores.
-- **Operaciones de Inventario (`CU-06`, `CU-07`):**
-  - `CU-06`: Registro de entradas de mercancía (con proveedor) y mermas/pérdidas (sin proveedor, validando stock).
-  - `CU-07`: Registro de despachos/salidas hacia el taller de confección (validando stock y orden/destino).
-- **Consultas, Alertas y Reportes (`CU-08` a `CU-11`):** Consulta de existencias en tiempo real, alertas visuales de stock bajo, historial Kardex por material/fecha y generación de reportes valorizados en **Bs.**
-- **Seguridad y Respaldos (`CU-12`):**
-  - Lógica PHP del módulo en `modules/respaldos/`; la carpeta `backups/` de la raíz almacena únicamente los archivos `.sql` generados.
-  - Respaldo manual bajo demanda desde el panel del Administrador.
-  - Verificación automática al iniciar sesión el Administrador: si no existe un respaldo `.sql` del día actual en `backups/`, ejecutar el volcado en segundo plano y registrar el evento.
+## 2. Mapeo Oficial de Niveles y Casos de Uso (`CU-01` a `CU-12`)
+Extraído directamente de `diagramas_correciones/` (Diagrama de Casos de Uso y Árbol de Navegación). Ningún archivo puede usar un número de `CU-XX` distinto a esta tabla:
+
+| Código / Nivel | Nombre oficial (Diagramas UML / Árbol de Navegación) | Actores autorizados | Módulo |
+| :--- | :--- | :--- | :--- |
+| `Nivel 0.0` | Inicio / Validación de Credenciales (Acceso según Perfil) | `Administrador`, `Almacenista` | `modules/auth/` |
+| `Nivel 1.0` | Panel Principal (Dashboard de Almacén e Indicadores Rápidos) | `Administrador`, `Almacenista` | `modules/dashboard/` |
+| `CU-01` (`1.1`) | Gestionar usuarios y roles | `Administrador` | `modules/usuarios/` |
+| `CU-02` (`2.1`) | Gestionar materiales y ubicación física | `Administrador` | `modules/materiales/`, `modules/ubicaciones/` |
+| `CU-03` (`2.2`) | Gestionar catálogo de herramientas | `Administrador` | `modules/herramientas/` |
+| `CU-04` (`2.3`) | Gestionar proveedores | `Administrador` | `modules/proveedores/` |
+| `CU-05` (`3.1`) | Consultar existencias y ubicación en depósito | `Administrador`, `Almacenista` | `modules/existencias/` |
+| `CU-06` (`3.2`) | Registrar entradas y mermas de materiales | `Administrador`, `Almacenista` | `modules/movimientos/` |
+| `CU-07` (`3.3`) | Registrar despacho de materiales (al taller) | `Administrador`, `Almacenista` | `modules/despachos/` |
+| `CU-08` (`3.4`) | Registrar asignación y devolución de herramientas | `Administrador`, `Almacenista` | `modules/asignaciones/` |
+| `CU-09` (`4.1`) | Consultar alertas de stock mínimo | `Administrador`, `Almacenista` | `modules/alertas/` |
+| `CU-10` (`4.2`) | Generar reportes de inventario y movimientos | `Administrador`, `Almacenista` | `modules/reportes/` |
+| `CU-11` (`4.3`) | Gestionar respaldos de base de datos (supervisión y ejecución manual) | `Administrador` | `modules/respaldos/` |
+| `CU-12` (`4.3`) | Ejecutar respaldo automático de base de datos | `Sistema / Temporizador (SGBD)` | `modules/respaldos/` |
 
 ## 3. Convenciones de Archivos PHP
 - **Separación de responsabilidades:**

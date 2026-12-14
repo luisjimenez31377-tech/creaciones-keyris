@@ -1,6 +1,7 @@
-# Respaldos de base de datos (CU-11 / CU-12)
-/backups/*.sql
-/backups/*.sql.gz
-
-# Variables de entorno locales
+# Credenciales locales de conexion a base de datos
+config/conexion.php
 .env
+
+# Respaldos de base de datos (CU-11 / CU-12)
+backups/*.sql
+backups/*.sql.gz

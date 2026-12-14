@@ -8,11 +8,27 @@
 ## Checklist de Implementación (Orden Sugerido)
 - [x] **Fase 0 — Arquitectura y Estructura:** Lectura de `diagramas_correciones/`, creación de carpetas del sistema según Árbol de Navegación y `CU-01`..`CU-12`, configuración de `.gitignore` y protección de `backups/` (`.htaccess` e `index.php` 403).
 - [x] **Fase 1 — Base de Datos (`sql/schema_3fn.sql`):** Script SQL 3FN generado con las 9 tablas InnoDB (`utf8mb4_unicode_ci`) 100% fieles al Modelo Relacional (`diagramas_correciones/`), integridad `ON UPDATE CASCADE / ON DELETE RESTRICT` y datos semilla iniciales.
-- [ ] **Fase 2 — Núcleo PHP y Plantilla Base:** Implementar `config/conexion.php`, `includes/helpers.php`, `includes/auth_guard.php`, layout Tailwind ("Alta Costura") y `CU-01` (Login/Logout).
-- [ ] **Fase 3 — Catálogos Maestros:** Implementar gestión de Usuarios, Ubicaciones, Proveedores y Materiales (`CU-02` a `CU-05`).
-- [ ] **Fase 4 — Operaciones Críticas:** Implementar `CU-06` (Entradas y Mermas con JS dinámico y validación de stock) y `CU-07` (Despachos al taller).
-- [ ] **Fase 5 — Dashboard, Kardex y Reportes:** Implementar KPIs en vivo, alertas de stock mínimo, Kardex filtrable y reportes imprimibles/CSV en `Bs.` (`CU-08` a `CU-11`).
-- [ ] **Fase 6 — Módulo de Respaldos (`CU-12`):** Implementar en `modules/respaldos/` la lógica PHP de volcado manual y automático con `mariadb-dump`, validación de integridad (`> 0 bytes`) y almacenamiento de `.sql` en `backups/` (permisos `2775`).
+- [x] **Fase 2 — Núcleo PHP y Módulo de Acceso:** Implementados `config/conexion.php` (excluido en `.gitignore`), `includes/helpers.php`, `includes/auth_guard.php`, `index.php`, `modules/auth/*` (Nivel 0.0: login/logout PRG + CSRF), `assets/js/auth.js` y `assets/css/app.css`.
+- [ ] **Fase 3 — Plantilla Base y Catálogos Maestros:** Implementar layout compartido (`includes/header.php`, `sidebar.php`, `footer.php`), Dashboard (`1.0`) y catálogos (`CU-01` a `CU-04`: Usuarios/Roles, Materiales/Ubicaciones, Herramientas y Proveedores).
+- [ ] **Fase 4 — Control de Inventario y Operaciones Críticas:** Implementar `CU-05` (Existencias y ubicación), `CU-06` (Entradas y Mermas), `CU-07` (Despachos al taller) y `CU-08` (Asignación y devolución de herramientas).
+- [ ] **Fase 5 — Alertas y Reportes:** Implementar `CU-09` (Alertas de stock mínimo) y `CU-10` (Reportes de inventario, movimientos y herramientas).
+- [ ] **Fase 6 — Módulo de Respaldos (`CU-11` y `CU-12`):** Implementar en `modules/respaldos/` la supervisión/ejecución manual (`CU-11`) y respaldo automático (`CU-12`) con `mariadb-dump`, validación `> 0 bytes` y almacenamiento de `.sql` en `backups/` (permisos `2775`).
+
+## Mapa Oficial de Casos de Uso (Extraído de `diagramas_correciones/`)
+- **0.0 Acceso / Validación de Credenciales:** Inicio y cierre de sesión por perfil (`Administrador` / `Almacenista`).
+- **1.0 Panel Principal (Dashboard):** Indicadores rápidos y navegación según rol (`Administrador` / `Almacenista`).
+- **CU-01:** Gestionar usuarios y roles (`Administrador`).
+- **CU-02:** Gestionar materiales y ubicación física (`Administrador`).
+- **CU-03:** Gestionar catálogo de herramientas (`Administrador`).
+- **CU-04:** Gestionar proveedores (`Administrador`).
+- **CU-05:** Consultar existencias y ubicación en depósito (`Administrador`, `Almacenista`).
+- **CU-06:** Registrar entradas y mermas de materiales (`Administrador`, `Almacenista`).
+- **CU-07:** Registrar despacho de materiales (`Administrador`, `Almacenista`).
+- **CU-08:** Registrar asignación y devolución de herramientas (`Administrador`, `Almacenista`).
+- **CU-09:** Consultar alertas de stock mínimo (`Administrador`, `Almacenista`).
+- **CU-10:** Generar reportes de inventario y movimientos (`Administrador`, `Almacenista`).
+- **CU-11:** Gestionar respaldos de base de datos — supervisión y ejecución manual (`Administrador`).
+- **CU-12:** Ejecutar respaldo automático de base de datos (`Sistema / Temporizador SGBD`).
 
 ## Historial de Sesiones
 - **2026-12-13:** Aprobación definitiva de diagramas por la profesora Yesmín. Creación de carpeta raíz del proyecto, enlace simbólico en Apache y documentos de gobernanza (`AGENTS.md`, `TOKEN_BUDGET.md`, `UI_UX_SPEC.md`, `ARQUITECTURA_Y_REGLAS.md`, `BITACORA.md`).
@@ -21,3 +37,4 @@
 - **2026-12-13 (Fase 0 — Gobernanza MVC/DRY):** Incorporada en `AGENTS.md` y `ARQUITECTURA_Y_REGLAS.md` la separación estricta de capas (Controladores PHP puro, Vistas `.php` solo para `auth_guard`/`include`/`e()`, JS modular con `addEventListener`), principio DRY y estándar de comentarios sobrios y profesionales.
 - **2026-12-13 (Fase 0 — Protocolo de Modelos):** Añadido en `AGENTS.md` y `TOKEN_BUDGET.md` el protocolo de detención preventiva en archivos críticos (BD, seguridad/núcleo, `CU-06`, `CU-07`, `CU-12`) con recomendación de cambio a Gemini 4 Neon / Argon / Pro.
 - **2026-12-13 (Fase 1 — Esquema 3FN):** Creado `sql/schema_3fn.sql` con las 9 tablas 100% fieles al Modelo Relacional (`creaciones_keyris_db`), `id_proveedor` nullable para mermas y datos semilla con usuarios `bcrypt` y entradas iniciales; normalizada la ruta `diagramas_correciones/` en los `.md`.
+- **2026-12-13 (Fase 2 — Núcleo y Acceso):** Auditados los 28 diagramas de `diagramas_correciones/` y fijado el mapa oficial `CU-01`..`CU-12`. Creados `config/conexion.php` (ignorado en `.gitignore`), `includes/helpers.php`, `includes/auth_guard.php`, `index.php`, `modules/auth/*`, `assets/js/auth.js` y `assets/css/app.css`.
