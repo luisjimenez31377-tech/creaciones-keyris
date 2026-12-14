@@ -53,16 +53,6 @@ $sesionCerrada = (($_GET['sesion'] ?? '') === 'cerrada');
                 <p class="text-base text-slate-300 leading-relaxed">
                     Sistema Automatizado de Gestión de Inventario de Almacén. Trazabilidad precisa de telas, avíos, herramientas y despachos al taller de confección.
                 </p>
-                <div class="grid grid-cols-2 gap-4 pt-4">
-                    <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                        <p class="text-xs uppercase tracking-wider text-yellow-400 font-semibold">Integridad 3FN</p>
-                        <p class="mt-1 text-sm text-slate-300">Existencias calculadas en tiempo real desde Kardex.</p>
-                    </div>
-                    <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                        <p class="text-xs uppercase tracking-wider text-yellow-400 font-semibold">Control por Rol</p>
-                        <p class="mt-1 text-sm text-slate-300">Acceso auditado para Administrador y Almacenista.</p>
-                    </div>
-                </div>
             </div>
 
             <p class="text-xs text-slate-400">
