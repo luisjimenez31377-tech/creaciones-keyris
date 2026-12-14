@@ -2,12 +2,12 @@
 
 ## 1. Base de Datos MariaDB (3FN)
 - **Nombre sugerido:** `creaciones_keyris_db` (cotejamiento `utf8mb4_unicode_ci`).
-- **Estructura:** Las **9 tablas normalizadas en 3FN** definidas en el Modelo Relacional dentro de `diagramas_correcciones/`.
+- **Estructura:** Las **9 tablas normalizadas en 3FN** definidas en el Modelo Relacional dentro de `diagramas_correciones/`.
 - **Integridad Referencial:** Todas las llaves foráneas (`FK`) deben declararse explícitamente con `ON UPDATE CASCADE` y `ON DELETE RESTRICT` para proteger la trazabilidad histórica del inventario.
 - **Cálculo de Existencias:** Crear una función centralizada `obtenerSaldoMaterial(PDO $pdo, int $idMaterial): float` que calcule `SUM(entradas) - SUM(mermas + despachos)` directamente desde `movimientos_inventario`.
 
 ## 2. Mapeo de los 12 Casos de Uso (`CU-01` a `CU-12`)
-Antigravity debe mapear cada caso de uso de `diagramas_correcciones/` con su respectiva vista y controlador/procesador PHP:
+Antigravity debe mapear cada caso de uso de `diagramas_correciones/` con su respectiva vista y controlador/procesador PHP:
 - **Gestión de Acceso y Usuarios (`CU-01` a `CU-03`):** Inicio de sesión con `password_hash()` / `password_verify()`, gestión de usuarios y control de roles (*Administrador* vs. *Almacenista*).
 - **Catálogos Base (`CU-04`, `CU-05`):** Gestión de materiales/insumos textiles, categorías, unidades de medida, stock mínimo, ubicaciones físicas en almacén y proveedores.
 - **Operaciones de Inventario (`CU-06`, `CU-07`):**
