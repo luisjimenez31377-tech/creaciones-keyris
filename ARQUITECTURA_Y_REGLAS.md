@@ -2,12 +2,12 @@
 
 ## 1. Base de Datos MariaDB (3FN)
 - **Nombre sugerido:** `creaciones_keyris_db` (cotejamiento `utf8mb4_unicode_ci`).
-- **Estructura:** Las **9 tablas normalizadas en 3FN** definidas en el Modelo Relacional dentro de `diagramas/`.
+- **Estructura:** Las **9 tablas normalizadas en 3FN** definidas en el Modelo Relacional dentro de `diagramas_correcciones/`.
 - **Integridad Referencial:** Todas las llaves foráneas (`FK`) deben declararse explícitamente con `ON UPDATE CASCADE` y `ON DELETE RESTRICT` para proteger la trazabilidad histórica del inventario.
 - **Cálculo de Existencias:** Crear una función centralizada `obtenerSaldoMaterial(PDO $pdo, int $idMaterial): float` que calcule `SUM(entradas) - SUM(mermas + despachos)` directamente desde `movimientos_inventario`.
 
 ## 2. Mapeo de los 12 Casos de Uso (`CU-01` a `CU-12`)
-Antigravity debe mapear cada caso de uso de `diagramas/` con su respectiva vista y controlador/procesador PHP:
+Antigravity debe mapear cada caso de uso de `diagramas_correcciones/` con su respectiva vista y controlador/procesador PHP:
 - **Gestión de Acceso y Usuarios (`CU-01` a `CU-03`):** Inicio de sesión con `password_hash()` / `password_verify()`, gestión de usuarios y control de roles (*Administrador* vs. *Almacenista*).
 - **Catálogos Base (`CU-04`, `CU-05`):** Gestión de materiales/insumos textiles, categorías, unidades de medida, stock mínimo, ubicaciones físicas en almacén y proveedores.
 - **Operaciones de Inventario (`CU-06`, `CU-07`):**
@@ -15,6 +15,7 @@ Antigravity debe mapear cada caso de uso de `diagramas/` con su respectiva vista
   - `CU-07`: Registro de despachos/salidas hacia el taller de confección (validando stock y orden/destino).
 - **Consultas, Alertas y Reportes (`CU-08` a `CU-11`):** Consulta de existencias en tiempo real, alertas visuales de stock bajo, historial Kardex por material/fecha y generación de reportes valorizados en **Bs.**
 - **Seguridad y Respaldos (`CU-12`):**
+  - Lógica PHP del módulo en `modules/respaldos/`; la carpeta `backups/` de la raíz almacena únicamente los archivos `.sql` generados.
   - Respaldo manual bajo demanda desde el panel del Administrador.
   - Verificación automática al iniciar sesión el Administrador: si no existe un respaldo `.sql` del día actual en `backups/`, ejecutar el volcado en segundo plano y registrar el evento.
 

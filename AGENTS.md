@@ -4,7 +4,7 @@
 - **Sistema:** Sistema Automatizado de Gestión de Inventario de Almacén — *Creaciones Keyris C.A.* (Morón, Estado Carabobo, Venezuela).
 - **Autores / Equipo:** Luis Jiménez (desarrollador principal), Félix Bracho y Rusbel Medina.
 - **Propósito:** Proyecto socio-tecnológico universitario (UPTPC) con defensa oral individual de código. **Cada línea generada debe ser clara, didáctica y auditada**, sin magia oculta ni sobreingeniería.
-- **Fuente de verdad arquitectónica:** Los diagramas UML y el Modelo Relacional ubicados en `diagramas/` (Diagrama de Casos de Uso `CU-01` a `CU-12`, Diagrama de Clases, Modelo Relacional en 3FN, Árbol de Navegación y 24 diagramas de Secuencia `DS` y Actividad `DA`).
+- **Fuente de verdad arquitectónica:** Los diagramas UML y el Modelo Relacional ubicados en `diagramas_correcciones/` (Diagrama de Casos de Uso `CU-01` a `CU-12`, Diagrama de Clases, Modelo Relacional en 3FN, Árbol de Navegación y 24 diagramas de Secuencia `DS` y Actividad `DA`).
 
 ## 2. Stack Tecnológico Estricto
 - **Backend:** PHP 8.x nativo (prohibido usar Laravel, Symfony o frameworks pesados).
@@ -13,7 +13,7 @@
 - **Servidor Local:** Apache `httpd` en Garuda Linux (`http://127.0.0.1/creaciones-keyris/`).
 
 ## 3. Protocolo Obligatorio Antes de Crear Carpetas o Código
-1. **Inspección inicial:** Antes de crear la estructura de directorios, lee todos los archivos disponibles en `diagramas/` para alinear exactamente los nombres de tablas, atributos, métodos, roles y módulos con el Árbol de Navegación y los 12 Casos de Uso.
+1. **Inspección inicial:** Antes de crear la estructura de directorios, lee todos los archivos disponibles en `diagramas_correcciones/` para alinear exactamente los nombres de tablas, atributos, métodos, roles y módulos con el Árbol de Navegación y los 12 Casos de Uso.
 2. **Estructura modular:** Crea las carpetas siguiendo fielmente el Árbol de Navegación aprobado (no Carta Estructurada) y el Diagrama de Clases.
 3. **Flujo Git:** Trabajar siempre en la rama `avance` (crear si no existe). Nunca ejecutar `git push` sin autorización explícita y mantener `main` intacta.
 
@@ -24,7 +24,7 @@
   - Si `tipo_movimiento === 'Entrada'`: `id_proveedor` es obligatorio (`> 0`).
   - Si `tipo_movimiento === 'Merma'`: `id_proveedor` debe guardarse como `NULL` y el sistema debe validar previamente que `saldo_disponible >= cantidad`.
 - **Despachos al Taller (`CU-07`):** Validar siempre `saldo_disponible >= cantidad` antes de registrar la salida.
-- **Respaldos (`CU-12`):** Implementar respaldo manual y verificación de respaldo automático diario mediante `mariadb-dump`, validando existencia y tamaño `> 0 bytes` del archivo `.sql` en `backups/`.
+- **Respaldos (`CU-12`):** Implementar respaldo manual y verificación de respaldo automático diario mediante `mariadb-dump` desde la lógica PHP en `modules/respaldos/`, validando existencia y tamaño `> 0 bytes` del archivo `.sql` almacenado en la carpeta `backups/` de la raíz.
 
 ## 5. Estándar de Código y Seguridad
 - **Prevención SQLi:** 100% consultas preparadas con PDO (`prepare()` + `execute()`). Prohibido concatenar variables en cadenas SQL.
