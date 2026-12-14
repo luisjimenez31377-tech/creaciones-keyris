@@ -40,8 +40,7 @@ require __DIR__ . '/../../includes/header.php';
         </article>
     </div>
 
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <section class="xl:col-span-2 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+    <section class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
             <header class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
                 <div>
                     <h2 class="text-base font-semibold text-slate-900">Últimos Movimientos de Inventario</h2>
@@ -109,50 +108,6 @@ require __DIR__ . '/../../includes/header.php';
                 </table>
             </div>
         </section>
-
-        <section class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 flex flex-col justify-between">
-            <div>
-                <h2 class="text-base font-semibold text-slate-900">Accesos Directos</h2>
-                <p class="mt-1 text-xs text-slate-500">Operaciones habilitadas para el perfil <?php echo e((string) ($_SESSION['rol'] ?? '')); ?></p>
-
-                <div class="mt-5 space-y-3">
-                    <a
-                        href="<?php echo e(BASE_URL . '/modules/existencias/index.php'); ?>"
-                        class="block rounded-lg border border-slate-200 px-4 py-3 hover:border-indigo-700 hover:bg-indigo-50/40 transition-colors"
-                    >
-                        <p class="text-sm font-semibold text-slate-900">Consultar Existencias (CU-05)</p>
-                        <p class="text-xs text-slate-500">Stock disponible en 3FN y estante asignado</p>
-                    </a>
-
-                    <a
-                        href="<?php echo e(BASE_URL . '/modules/movimientos/index.php'); ?>"
-                        class="block rounded-lg border border-slate-200 px-4 py-3 hover:border-indigo-700 hover:bg-indigo-50/40 transition-colors"
-                    >
-                        <p class="text-sm font-semibold text-slate-900">Entradas y Mermas (CU-06)</p>
-                        <p class="text-xs text-slate-500">Registrar ingresos de proveedor o pérdidas</p>
-                    </a>
-
-                    <a
-                        href="<?php echo e(BASE_URL . '/modules/despachos/index.php'); ?>"
-                        class="block rounded-lg border border-slate-200 px-4 py-3 hover:border-indigo-700 hover:bg-indigo-50/40 transition-colors"
-                    >
-                        <p class="text-sm font-semibold text-slate-900">Despachos al Taller (CU-07)</p>
-                        <p class="text-xs text-slate-500">Salidas de materiales para confección</p>
-                    </a>
-
-                    <?php if ($esAdmin): ?>
-                        <a
-                            href="<?php echo e(BASE_URL . '/modules/respaldos/index.php'); ?>"
-                            class="block rounded-lg border border-slate-200 px-4 py-3 hover:border-indigo-700 hover:bg-indigo-50/40 transition-colors"
-                        >
-                            <p class="text-sm font-semibold text-slate-900">Respaldos de Base de Datos (CU-11)</p>
-                            <p class="text-xs text-slate-500">Volcado manual y auditoría de respaldos</p>
-                        </a>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </section>
-    </div>
 </section>
 <?php
 require __DIR__ . '/../../includes/footer.php';
