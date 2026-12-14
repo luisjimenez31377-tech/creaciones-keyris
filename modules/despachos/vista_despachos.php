@@ -9,8 +9,8 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$materiales = is_array($materiales ?? null) ? $materiales : [];
-$despachosRecientes = is_array($despachosRecientes ?? null) ? $despachosRecientes : [];
+$materiales = isset($materiales) && is_array($materiales) ? $materiales : [];
+$despachosRecientes = isset($despachosRecientes) && is_array($despachosRecientes) ? $despachosRecientes : [];
 $csrfToken = $csrfToken ?? '';
 
 require __DIR__ . '/../../includes/header.php';

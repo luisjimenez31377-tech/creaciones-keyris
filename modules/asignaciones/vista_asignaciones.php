@@ -9,9 +9,9 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$herramientasDisponibles = is_array($herramientasDisponibles ?? null) ? $herramientasDisponibles : [];
-$asignacionesActivas = is_array($asignacionesActivas ?? null) ? $asignacionesActivas : [];
-$historialDevoluciones = is_array($historialDevoluciones ?? null) ? $historialDevoluciones : [];
+$herramientasDisponibles = isset($herramientasDisponibles) && is_array($herramientasDisponibles) ? $herramientasDisponibles : [];
+$asignacionesActivas = isset($asignacionesActivas) && is_array($asignacionesActivas) ? $asignacionesActivas : [];
+$historialDevoluciones = isset($historialDevoluciones) && is_array($historialDevoluciones) ? $historialDevoluciones : [];
 $csrfToken = $csrfToken ?? '';
 
 require __DIR__ . '/../../includes/header.php';

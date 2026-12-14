@@ -9,9 +9,9 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$usuarios = is_array($usuarios ?? null) ? $usuarios : [];
-$roles = is_array($roles ?? null) ? $roles : [];
-$usuarioEditar = is_array($usuarioEditar ?? null) ? $usuarioEditar : null;
+$usuarios = isset($usuarios) && is_array($usuarios) ? $usuarios : [];
+$roles = isset($roles) && is_array($roles) ? $roles : [];
+$usuarioEditar = isset($usuarioEditar) && is_array($usuarioEditar) ? $usuarioEditar : null;
 $totalActivos = $totalActivos ?? 0;
 $idUsuarioSesion = $idUsuarioSesion ?? 0;
 $csrfToken = $csrfToken ?? '';

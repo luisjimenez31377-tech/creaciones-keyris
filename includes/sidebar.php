@@ -4,6 +4,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/helpers.php';
+
 $rolActual = (string) ($_SESSION['rol'] ?? '');
 $esAdmin = ($rolActual === 'Administrador');
 $moduloActivo = $moduloActivo ?? 'dashboard';

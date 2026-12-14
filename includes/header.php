@@ -4,6 +4,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/helpers.php';
+
 $tituloPagina = $tituloPagina ?? 'Panel Principal';
 $moduloActivo = $moduloActivo ?? 'dashboard';
 $nombreUsuario = (string) ($_SESSION['nombre_completo'] ?? 'Usuario');

@@ -9,8 +9,8 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$existencias = is_array($existencias ?? null) ? $existencias : [];
-$ubicaciones = is_array($ubicaciones ?? null) ? $ubicaciones : [];
+$existencias = isset($existencias) && is_array($existencias) ? $existencias : [];
+$ubicaciones = isset($ubicaciones) && is_array($ubicaciones) ? $ubicaciones : [];
 $totalOptimos = $totalOptimos ?? 0;
 $totalBajoMinimo = $totalBajoMinimo ?? 0;
 $totalAgotados = $totalAgotados ?? 0;

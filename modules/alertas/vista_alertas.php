@@ -9,7 +9,7 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$alertas = is_array($alertas ?? null) ? $alertas : [];
+$alertas = isset($alertas) && is_array($alertas) ? $alertas : [];
 $totalAgotados = $totalAgotados ?? 0;
 $totalBajoMinimo = $totalBajoMinimo ?? 0;
 

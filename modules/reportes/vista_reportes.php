@@ -9,11 +9,11 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$movimientos = is_array($movimientos ?? null) ? $movimientos : [];
-$inventarioGeneral = is_array($inventarioGeneral ?? null) ? $inventarioGeneral : [];
-$listaMateriales = is_array($listaMateriales ?? null) ? $listaMateriales : [];
-$listaUsuarios = is_array($listaUsuarios ?? null) ? $listaUsuarios : [];
-$filtros = is_array($filtros ?? null) ? $filtros : ['desde' => '', 'hasta' => '', 'tipo' => '', 'id_material' => 0, 'id_usuario' => 0];
+$movimientos = isset($movimientos) && is_array($movimientos) ? $movimientos : [];
+$inventarioGeneral = isset($inventarioGeneral) && is_array($inventarioGeneral) ? $inventarioGeneral : [];
+$listaMateriales = isset($listaMateriales) && is_array($listaMateriales) ? $listaMateriales : [];
+$listaUsuarios = isset($listaUsuarios) && is_array($listaUsuarios) ? $listaUsuarios : [];
+$filtros = isset($filtros) && is_array($filtros) ? $filtros : ['desde' => '', 'hasta' => '', 'tipo' => '', 'id_material' => 0, 'id_usuario' => 0];
 $totalEntradas = $totalEntradas ?? 0.0;
 $totalDespachos = $totalDespachos ?? 0.0;
 $totalMermas = $totalMermas ?? 0.0;
@@ -41,14 +41,12 @@ require __DIR__ . '/../../includes/header.php';
                 <button
                     type="button"
                     id="btn-imprimir-reporte"
-                    class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
-                >
+                    class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
                     Imprimir / PDF
                 </button>
                 <a
                     href="<?php echo e(BASE_URL . '/modules/reportes/exportar_csv.php' . ($queryCsv !== '' ? '?' . $queryCsv : '')); ?>"
-                    class="rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-600 transition-colors"
-                >
+                    class="rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-600 transition-colors">
                     Exportar CSV
                 </a>
             </div>
@@ -214,7 +212,7 @@ require __DIR__ . '/../../includes/header.php';
     <!-- Resumen de inventario general en 3FN -->
     <section class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
         <header class="px-6 py-4 border-b border-slate-200">
-            <h2 class="text-base font-semibold text-slate-900">Resumen General de Inventario Actual (3FN)</h2>
+            <h2 class="text-base font-semibold text-slate-900">Resumen General de Inventario Actual </h2>
             <p class="text-xs text-slate-500">Saldos vigentes al cierre de la consulta</p>
         </header>
 

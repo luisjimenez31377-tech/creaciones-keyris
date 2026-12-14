@@ -9,9 +9,9 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$materiales = is_array($materiales ?? null) ? $materiales : [];
-$proveedores = is_array($proveedores ?? null) ? $proveedores : [];
-$movimientosRecientes = is_array($movimientosRecientes ?? null) ? $movimientosRecientes : [];
+$materiales = isset($materiales) && is_array($materiales) ? $materiales : [];
+$proveedores = isset($proveedores) && is_array($proveedores) ? $proveedores : [];
+$movimientosRecientes = isset($movimientosRecientes) && is_array($movimientosRecientes) ? $movimientosRecientes : [];
 $csrfToken = $csrfToken ?? '';
 
 require __DIR__ . '/../../includes/header.php';

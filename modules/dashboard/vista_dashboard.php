@@ -13,7 +13,7 @@ if (!defined('BASE_URL')) {
 $totalMateriales = $totalMateriales ?? 0;
 $totalAlertasStock = $totalAlertasStock ?? 0;
 $resumenHerramientas = $resumenHerramientas ?? ['total' => 0, 'disponibles' => 0, 'asignadas' => 0];
-$ultimosMovimientos = is_array($ultimosMovimientos ?? null) ? $ultimosMovimientos : [];
+$ultimosMovimientos = isset($ultimosMovimientos) && is_array($ultimosMovimientos) ? $ultimosMovimientos : [];
 
 require __DIR__ . '/../../includes/header.php';
 ?>

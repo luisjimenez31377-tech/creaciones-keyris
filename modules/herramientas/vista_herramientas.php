@@ -9,9 +9,9 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$herramientas = is_array($herramientas ?? null) ? $herramientas : [];
-$ubicaciones = is_array($ubicaciones ?? null) ? $ubicaciones : [];
-$herramientaEditar = is_array($herramientaEditar ?? null) ? $herramientaEditar : null;
+$herramientas = isset($herramientas) && is_array($herramientas) ? $herramientas : [];
+$ubicaciones = isset($ubicaciones) && is_array($ubicaciones) ? $ubicaciones : [];
+$herramientaEditar = isset($herramientaEditar) && is_array($herramientaEditar) ? $herramientaEditar : null;
 $totalOperativas = $totalOperativas ?? 0;
 $totalDisponibles = $totalDisponibles ?? 0;
 $csrfToken = $csrfToken ?? '';

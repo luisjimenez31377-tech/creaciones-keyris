@@ -9,8 +9,8 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$proveedores = is_array($proveedores ?? null) ? $proveedores : [];
-$proveedorEditar = is_array($proveedorEditar ?? null) ? $proveedorEditar : null;
+$proveedores = isset($proveedores) && is_array($proveedores) ? $proveedores : [];
+$proveedorEditar = isset($proveedorEditar) && is_array($proveedorEditar) ? $proveedorEditar : null;
 $csrfToken = $csrfToken ?? '';
 
 require __DIR__ . '/../../includes/header.php';

@@ -9,10 +9,10 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$materiales = is_array($materiales ?? null) ? $materiales : [];
-$ubicaciones = is_array($ubicaciones ?? null) ? $ubicaciones : [];
-$materialEditar = is_array($materialEditar ?? null) ? $materialEditar : null;
-$ubicacionEditar = is_array($ubicacionEditar ?? null) ? $ubicacionEditar : null;
+$materiales = isset($materiales) && is_array($materiales) ? $materiales : [];
+$ubicaciones = isset($ubicaciones) && is_array($ubicaciones) ? $ubicaciones : [];
+$materialEditar = isset($materialEditar) && is_array($materialEditar) ? $materialEditar : null;
+$ubicacionEditar = isset($ubicacionEditar) && is_array($ubicacionEditar) ? $ubicacionEditar : null;
 $totalStockBajo = $totalStockBajo ?? 0;
 $csrfToken = $csrfToken ?? '';
 
