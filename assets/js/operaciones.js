@@ -117,9 +117,24 @@ document.addEventListener('DOMContentLoaded', () => {
         inputCantMov.addEventListener('input', actualizarVistaPreviaMovimiento);
     }
     if (formMov instanceof HTMLFormElement && selectTipoMov instanceof HTMLSelectElement) {
-        formMov.addEventListener('submit', (evento) => {
-            if (selectTipoMov.value === 'Merma' && !window.confirm('¿Confirma el registro de esta merma en el inventario?')) {
-                evento.preventDefault();
+        formMov.addEventListener('submit', async (evento) => {
+            if (formMov.dataset.confirmado === 'true' || selectTipoMov.value !== 'Merma') {
+                return;
+            }
+            evento.preventDefault();
+            const confirmarModal = /** @type {((op: any) => Promise<boolean>) | undefined} */ (
+                /** @type {any} */ (window).confirmarAccionModal
+            );
+            const aceptado = typeof confirmarModal === 'function'
+                ? await confirmarModal({
+                    titulo: 'Confirmar registro de merma',
+                    mensaje: '¿Confirma el registro de esta merma? El movimiento descontará existencias de forma inmutable.',
+                    variante: 'peligro',
+                })
+                : true;
+            if (aceptado) {
+                formMov.dataset.confirmado = 'true';
+                formMov.submit();
             }
         });
     }
@@ -129,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputCantDesp = document.getElementById('cantidad_despacho');
     const alertaSaldoDesp = document.getElementById('alerta-saldo-despacho');
     const btnDesp = document.getElementById('btn-registrar-despacho');
-    const formDesp = document.getElementById('form-despacho');
 
     const actualizarVistaPreviaDespacho = () => {
         const despUbicacion = document.getElementById('despacho-ubicacion');
@@ -176,26 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (inputCantDesp instanceof HTMLInputElement) {
         inputCantDesp.addEventListener('input', actualizarVistaPreviaDespacho);
     }
-    if (formDesp instanceof HTMLFormElement) {
-        formDesp.addEventListener('submit', (evento) => {
-            if (!window.confirm('¿Confirma el despacho de este material al taller de confección?')) {
-                evento.preventDefault();
-            }
-        });
-    }
-
-    // 4. Confirmacion generica en formularios de devolucion (CU-08).
-    document.querySelectorAll('form[data-confirmar]').forEach((form) => {
-        if (!(form instanceof HTMLFormElement)) {
-            return;
-        }
-        form.addEventListener('submit', (evento) => {
-            const mensaje = form.getAttribute('data-confirmar') || '¿Confirma esta operación?';
-            if (!window.confirm(mensaje)) {
-                evento.preventDefault();
-            }
-        });
-    });
 
     actualizarVistaPreviaMovimiento();
     actualizarVistaPreviaDespacho();

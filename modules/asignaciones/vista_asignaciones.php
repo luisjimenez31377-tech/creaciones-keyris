@@ -127,7 +127,7 @@ require __DIR__ . '/../../includes/header.php';
                                     <?php echo e((string) $asig['nombre_usuario']); ?>
                                 </td>
                                 <td class="px-6 py-3.5 text-right whitespace-nowrap">
-                                    <form action="procesar.php" method="POST" class="inline-flex items-center gap-2" data-confirmar="¿Confirmar la devolución de esta herramienta?">
+                                    <form action="procesar.php" method="POST" class="inline-flex items-center gap-2" data-confirm="¿Confirmar la devolución de esta herramienta?" data-confirm-titulo="Devolución de herramienta">
                                         <input type="hidden" name="csrf_token" value="<?php echo e($csrfToken); ?>">
                                         <input type="hidden" name="accion" value="devolver">
                                         <input type="hidden" name="id_asignacion" value="<?php echo e((string) $asig['id_asignacion']); ?>">

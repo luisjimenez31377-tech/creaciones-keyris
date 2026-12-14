@@ -84,8 +84,10 @@ table {
 .grid { display: grid; }
 .hidden { display: none; }
 .flex-1 { flex: 1 1 0%; }
+.shrink-0 { flex-shrink: 0; }
 .flex-col { flex-direction: column; }
 .items-stretch { align-items: stretch; }
+.items-start { align-items: flex-start; }
 .items-center { align-items: center; }
 .items-end { align-items: flex-end; }
 .justify-center { justify-content: center; }
@@ -130,6 +132,8 @@ table {
 .whitespace-nowrap { white-space: nowrap; }
 
 /* Espaciado */
+.m-auto { margin: auto; }
+.p-0 { padding: 0; }
 .p-1 { padding: 0.25rem; }
 .p-2 { padding: 0.5rem; }
 .p-4 { padding: 1rem; }
@@ -287,6 +291,24 @@ table {
 /* Sombras y transiciones */
 .shadow-sm {
     box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 8px 10px -6px rgba(15, 23, 42, 0.12);
+}
+
+/* Modal <dialog> nativo con desenfoque sutil */
+dialog:not([open]) {
+    display: none;
+}
+
+.backdrop\:bg-slate-900\/50::backdrop {
+    background-color: rgba(15, 23, 42, 0.5);
+}
+
+.backdrop\:backdrop-blur-xs::backdrop {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
 }
 
 .transition-colors {

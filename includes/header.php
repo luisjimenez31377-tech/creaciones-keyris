@@ -55,6 +55,8 @@ $flash = $flash ?? getFlash();
 
                     <a
                         href="<?php echo e(BASE_URL . '/modules/auth/logout.php'); ?>"
+                        data-confirm="¿Desea cerrar su sesión actual en el sistema?"
+                        data-confirm-titulo="Cerrar sesión"
                         class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-700"
                     >
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">

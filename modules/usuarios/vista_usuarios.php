@@ -128,7 +128,7 @@ require __DIR__ . '/../../includes/header.php';
                                         </a>
 
                                         <?php if (!$esSesionActual): ?>
-                                            <form action="procesar.php" method="POST" class="inline-flex" data-confirmar="<?php echo e($esActivo ? '¿Desea desactivar este usuario?' : '¿Desea reactivar este usuario?'); ?>">
+                                            <form action="procesar.php" method="POST" class="inline-flex" data-confirm="<?php echo e($esActivo ? '¿Desea desactivar este usuario?' : '¿Desea reactivar este usuario?'); ?>" data-confirm-titulo="Estado de usuario">
                                                 <input type="hidden" name="csrf_token" value="<?php echo e($csrfToken); ?>">
                                                 <input type="hidden" name="accion" value="cambiar_estado">
                                                 <input type="hidden" name="id_usuario" value="<?php echo e((string) $idUsr); ?>">

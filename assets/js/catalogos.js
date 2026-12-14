@@ -75,19 +75,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Validacion previa en cliente para formatos venezolanos de cedula y RIF.
+    // Validacion previa en cliente para formatos venezolanos de cedula y RIF usando modal del sistema.
     document.querySelectorAll('form[data-validar-catalogo]').forEach((form) => {
         if (!(form instanceof HTMLFormElement)) {
             return;
         }
-        form.addEventListener('submit', (evento) => {
+        form.addEventListener('submit', async (evento) => {
+            const alertaModal = /** @type {((msg: string, titulo?: string) => Promise<void>) | undefined} */ (
+                /** @type {any} */ (window).mostrarAlertaModal
+            );
+
             const campoCedula = form.querySelector('input[data-formato="cedula"]');
             if (campoCedula instanceof HTMLInputElement) {
                 const valor = campoCedula.value.trim().toUpperCase();
                 campoCedula.value = valor;
                 if (!/^[VEJPG]-\d{6,9}$/.test(valor)) {
                     evento.preventDefault();
-                    window.alert('La cédula debe tener formato venezolano (ejemplo: V-28456123).');
+                    if (typeof alertaModal === 'function') {
+                        await alertaModal(
+                            'La cédula debe cumplir el formato venezolano (ejemplo: V-28456123).',
+                            'Validación de cédula'
+                        );
+                    }
                     campoCedula.focus();
                     return;
                 }
@@ -99,22 +108,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 campoRif.value = valor;
                 if (!/^[JVGE]-\d{7,9}-\d$/.test(valor)) {
                     evento.preventDefault();
-                    window.alert('El RIF debe iniciar con J-, V-, G- o E- seguido de 7 a 9 dígitos y dígito verificador (ejemplo: J-40512890-1).');
+                    if (typeof alertaModal === 'function') {
+                        await alertaModal(
+                            'El RIF debe iniciar con J-, V-, G- o E- seguido de 7 a 9 dígitos y dígito verificador (ejemplo: J-40512890-1).',
+                            'Validación de RIF'
+                        );
+                    }
                     campoRif.focus();
                 }
-            }
-        });
-    });
-
-    // Solicita confirmacion antes de desactivar o reactivar cuentas de usuario.
-    document.querySelectorAll('form[data-confirmar]').forEach((form) => {
-        if (!(form instanceof HTMLFormElement)) {
-            return;
-        }
-        form.addEventListener('submit', (evento) => {
-            const mensaje = form.getAttribute('data-confirmar') || '¿Confirma esta acción?';
-            if (!window.confirm(mensaje)) {
-                evento.preventDefault();
             }
         });
     });

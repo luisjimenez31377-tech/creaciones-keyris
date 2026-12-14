@@ -23,7 +23,7 @@ require __DIR__ . '/../../includes/header.php';
                 <p class="mt-1 text-xs text-slate-500">Valida en tiempo real la disponibilidad en 3FN para impedir saldos negativos</p>
             </header>
 
-            <form action="procesar.php" method="POST" id="form-despacho" class="space-y-4" data-confirmar-despacho="true">
+            <form action="procesar.php" method="POST" id="form-despacho" class="space-y-4" data-confirm="¿Confirma el despacho de este material al taller de confección?" data-confirm-titulo="Confirmar despacho">
                 <input type="hidden" name="csrf_token" value="<?php echo e($csrfToken); ?>">
 
                 <div>
