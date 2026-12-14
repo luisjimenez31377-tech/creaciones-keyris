@@ -15,9 +15,14 @@ $scriptsExtra = $scriptsExtra ?? [];
         </div>
     </div>
 
-    <script src="<?php echo e(BASE_URL . '/assets/js/app.js'); ?>" defer></script>
+    <?php $versionAppJs = @filemtime(__DIR__ . '/../assets/js/app.js') ?: 1; ?>
+    <script src="<?php echo e(BASE_URL . '/assets/js/app.js?v=' . $versionAppJs); ?>" defer></script>
     <?php foreach ($scriptsExtra as $rutaScript): ?>
-        <script src="<?php echo e(BASE_URL . '/' . ltrim((string) $rutaScript, '/')); ?>" defer></script>
+        <?php
+        $rutaLimpia = ltrim((string) $rutaScript, '/');
+        $versionScript = @filemtime(__DIR__ . '/../' . $rutaLimpia) ?: 1;
+        ?>
+        <script src="<?php echo e(BASE_URL . '/' . $rutaLimpia . '?v=' . $versionScript); ?>" defer></script>
     <?php endforeach; ?>
 </body>
 </html>

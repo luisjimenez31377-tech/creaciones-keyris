@@ -16,7 +16,8 @@ $flash = $flash ?? getFlash();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo e($tituloPagina); ?> — Creaciones Keyris C.A.</title>
-    <link rel="stylesheet" href="<?php echo e(BASE_URL . '/assets/css/app.css'); ?>">
+    <?php $versionCss = @filemtime(__DIR__ . '/../assets/css/app.css') ?: 1; ?>
+    <link rel="stylesheet" href="<?php echo e(BASE_URL . '/assets/css/app.css?v=' . $versionCss); ?>">
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     <div class="min-h-screen flex">

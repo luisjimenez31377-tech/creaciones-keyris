@@ -27,8 +27,12 @@ $sesionCerrada = (($_GET['sesion'] ?? '') === 'cerrada');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acceso al Sistema — Creaciones Keyris C.A.</title>
-    <link rel="stylesheet" href="../../assets/css/app.css">
-    <script src="../../assets/js/auth.js" defer></script>
+    <?php
+    $versionCss = @filemtime(__DIR__ . '/../../assets/css/app.css') ?: 1;
+    $versionAuthJs = @filemtime(__DIR__ . '/../../assets/js/auth.js') ?: 1;
+    ?>
+    <link rel="stylesheet" href="../../assets/css/app.css?v=<?php echo e((string) $versionCss); ?>">
+    <script src="../../assets/js/auth.js?v=<?php echo e((string) $versionAuthJs); ?>" defer></script>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex">
     <div class="w-full min-h-screen grid grid-cols-1 lg:grid-cols-2">
