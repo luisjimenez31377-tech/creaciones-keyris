@@ -125,49 +125,12 @@ CREATE TABLE IF NOT EXISTS respaldos_bd (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Datos semilla iniciales para pruebas operativas de Creaciones Keyris C.A. (Moron, Carabobo).
+-- Datos base indispensables: roles del sistema y cuenta inicial Administrador.
 
 INSERT INTO roles (nombre_rol, descripcion) VALUES
 ('Administrador', 'Control total del sistema, catalogos maestros, usuarios y respaldos.'),
 ('Almacenista', 'Operacion diaria de existencias, entradas, mermas, despachos y herramientas.');
 
--- Claves de prueba bcrypt: admin -> Admin2026* | almacen -> Almacen2026*
+-- Clave de prueba bcrypt: admin -> Admin2026*
 INSERT INTO usuarios (id_rol, nombre_completo, cedula, usuario_login, contrasena_hash, estado) VALUES
-(1, 'Luis Jiménez', 'V-28456123', 'admin', '$2y$10$zZldArHdWCgr/emQjTQHo.Nh9wKeyrA86oCcbcPrPYCB.Hq4sf6x6', 'Activo'),
-(2, 'Félix Bracho', 'V-29123789', 'almacen', '$2y$10$/nyujr1w/D/rkl4BYR.22OgquCZH/3BDm9jrMKCCCJPUadgnuWUSC', 'Activo');
-
-INSERT INTO ubicaciones (codigo_ubicacion, descripcion) VALUES
-('EST-A1', 'Estante A1 - Telas de Alta Costura (Seda, Saten y Crepe)'),
-('EST-A2', 'Estante A2 - Telas Estructurales y Forros (Lino y Gabardina)'),
-('EST-B1', 'Estante B1 - Hilos de Confeccion y Entretelas'),
-('EST-B2', 'Estante B2 - Cierres, Botones y Avios'),
-('EST-C1', 'Estante C1 - Herramientas de Corte, Medicion y Patronaje');
-
-INSERT INTO proveedores (rif, razon_social, telefono, correo, direccion) VALUES
-('J-40512890-1', 'Textiles Carabobo C.A.', '0241-8574120', 'ventas@textilescarabobo.com.ve', 'Zona Industrial Sur, Valencia, Edo. Carabobo'),
-('J-31289450-7', 'Distribuidora Merceria del Centro C.A.', '0242-3612045', 'pedidos@merceriacentro.com.ve', 'Calle Bolivar, Puerto Cabello, Edo. Carabobo'),
-('J-50198340-4', 'Insumos de Confeccion Moron S.R.L.', '0242-3721890', 'contacto@insumosmoron.com.ve', 'Av. Yaracuy, Moron, Edo. Carabobo');
-
-INSERT INTO materiales (id_ubicacion, codigo_material, nombre, unidad_medida, stock_minimo) VALUES
-(1, 'TEL-001', 'Seda Charmeuse Marfil', 'Metro', 15.00),
-(1, 'TEL-002', 'Crepe Frances Negro', 'Metro', 20.00),
-(2, 'TEL-003', 'Lino Italiano Blanco', 'Metro', 12.00),
-(3, 'HIL-001', 'Hilo Poliester Cono 5000m Negro', 'Cono', 10.00),
-(3, 'HIL-002', 'Hilo Poliester Cono 5000m Marfil', 'Cono', 10.00),
-(4, 'CIE-001', 'Cierre Invisible 40cm Negro', 'Unidad', 25.00),
-(3, 'ENT-001', 'Entretela Termoadhesiva Fina Blanca', 'Metro', 15.00);
-
-INSERT INTO herramientas (id_ubicacion, codigo_herramienta, nombre, estado_fisico, disponibilidad) VALUES
-(5, 'HER-001', 'Tijera de Sastre Acero Inoxidable 10 Pulgadas', 'Operativa', 'Disponible'),
-(5, 'HER-002', 'Regla Curva Francesa de Patronaje', 'Operativa', 'Disponible'),
-(5, 'HER-003', 'Plancha Industrial a Vapor 2200W', 'Operativa', 'Disponible');
-
--- Entradas iniciales para generar saldo disponible dinamico desde el arranque (TEL-003 inicia bajo minimo para probar CU-09).
-INSERT INTO movimientos_inventario (id_material, id_usuario, id_proveedor, tipo_movimiento, cantidad, motivo_observacion) VALUES
-(1, 1, 1, 'Entrada', 40.00, 'Carga inicial de inventario - Factura F-00101'),
-(2, 1, 1, 'Entrada', 50.00, 'Carga inicial de inventario - Factura F-00101'),
-(3, 1, 1, 'Entrada', 10.00, 'Carga inicial de inventario - Lote reducido para alerta de stock'),
-(4, 2, 2, 'Entrada', 24.00, 'Reposicion inicial de hilos - Factura F-00214'),
-(5, 2, 2, 'Entrada', 18.00, 'Reposicion inicial de hilos - Factura F-00214'),
-(6, 2, 3, 'Entrada', 60.00, 'Compra inicial de avios - Factura F-00089'),
-(7, 2, 3, 'Entrada', 30.00, 'Compra inicial de entretelas - Factura F-00089');
+(1, 'Luis Jiménez', 'V-28456123', 'admin', '$2y$10$zZldArHdWCgr/emQjTQHo.Nh9wKeyrA86oCcbcPrPYCB.Hq4sf6x6', 'Activo');
