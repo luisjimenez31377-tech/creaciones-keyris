@@ -27,12 +27,8 @@ $sesionCerrada = (($_GET['sesion'] ?? '') === 'cerrada');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acceso al Sistema — Creaciones Keyris C.A.</title>
-    <?php
-    $versionCss = @filemtime(__DIR__ . '/../../assets/css/app.css') ?: 1;
-    $versionAuthJs = @filemtime(__DIR__ . '/../../assets/js/auth.js') ?: 1;
-    ?>
-    <link rel="stylesheet" href="../../assets/css/app.css?v=<?php echo e((string) $versionCss); ?>">
-    <script src="../../assets/js/auth.js?v=<?php echo e((string) $versionAuthJs); ?>" defer></script>
+    <link rel="stylesheet" href="../../assets/css/app.css">
+    <script src="../../assets/js/auth.js" defer></script>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex">
     <div class="w-full min-h-screen grid grid-cols-1 lg:grid-cols-2">
@@ -57,6 +53,16 @@ $sesionCerrada = (($_GET['sesion'] ?? '') === 'cerrada');
                 <p class="text-base text-slate-300 leading-relaxed">
                     Sistema Automatizado de Gestión de Inventario de Almacén. Trazabilidad precisa de telas, avíos, herramientas y despachos al taller de confección.
                 </p>
+                <div class="grid grid-cols-2 gap-4 pt-4">
+                    <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+                        <p class="text-xs uppercase tracking-wider text-yellow-400 font-semibold">Integridad 3FN</p>
+                        <p class="mt-1 text-sm text-slate-300">Existencias calculadas en tiempo real desde Kardex.</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+                        <p class="text-xs uppercase tracking-wider text-yellow-400 font-semibold">Control por Rol</p>
+                        <p class="mt-1 text-sm text-slate-300">Acceso auditado para Administrador y Almacenista.</p>
+                    </div>
+                </div>
             </div>
 
             <p class="text-xs text-slate-400">

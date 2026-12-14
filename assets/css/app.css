@@ -82,7 +82,7 @@ table {
 .inline-flex { display: inline-flex; }
 .flex { display: flex; }
 .grid { display: grid; }
-.hidden { display: none !important; }
+.hidden { display: none; }
 .flex-1 { flex: 1 1 0%; }
 .flex-col { flex-direction: column; }
 .items-stretch { align-items: stretch; }
