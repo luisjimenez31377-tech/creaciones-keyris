@@ -25,3 +25,9 @@ Antigravity debe mapear cada caso de uso de `diagramas_correcciones/` con su res
   - `includes/helpers.php`: Funciones `e()`, `formatearBs()`, `verificarCsrf()`, `flashMessage()`, `obtenerSaldoMaterial()`.
   - `includes/auth_guard.php`: Verifica sesión activa y rol autorizado antes de cargar cualquier vista privada.
   - `modules/<modulo>/`: Archivos separados para vista (`index.php`, `crear.php`, `editar.php`), procesamiento (`guardar.php`, `procesar.php`) y endpoints JSON ligeros (`api_saldo.php`).
+
+## 4. Separación Estricta de Capas (MVC Simplificado) y Principio DRY
+- **Controladores (`procesar.php`, `api_*.php`):** PHP 8 puro. Validan sesión y CSRF, ejecutan PDO, guardan mensajes flash y redirigen (PRG). Prohibido emitir HTML.
+- **Vistas (`index.php`, `crear.php`, `editar.php`):** HTML5 + Tailwind CSS usando `e()` para escapar variables preparadas. Prohibido escribir SQL (`prepare`, `query`, `PDO`), procesar `$_POST` o incrustar `<script>`.
+- **Comportamiento (`assets/js/<modulo>.js`):** JS Vanilla modular con `// @ts-check` en línea 1, cargado con `defer` desde `includes/footer.php`. Prohibido usar eventos inline (`onclick`, `onchange`); enlazar siempre con `addEventListener`.
+- **Principio DRY:** Centralizar conexión PDO, helpers (`e()`, `formatearBs()`, CSRF, flash, saldo 3FN), guardia de roles y layout compartido en `config/` e `includes/`.

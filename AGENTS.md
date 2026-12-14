@@ -32,3 +32,9 @@
 - **Prevención CSRF:** Token `$_SESSION['csrf_token']` validado en todo formulario `POST`.
 - **Patrón PRG:** Todo procesamiento `POST` exitoso debe redirigir con `header('Location: ...')` y mensajes flash en sesión (`POST-Redirect-GET`).
 - **Comentarios didácticos:** Comentar en español el propósito de cada bloque lógico y consulta SQL para facilitar el estudio y la defensa oral.
+
+## 6. Regla de Separación Estricta de Capas (MVC Simplificado) y DRY
+- **Controladores (`modules/<modulo>/procesar.php` y endpoints `api_*.php`):** PHP 8 puro. Reciben peticiones `POST`/`GET`, validan sesión y CSRF, ejecutan consultas PDO, guardan mensajes flash y redirigen (`POST-Redirect-GET`). Prohibido incluir etiquetas HTML.
+- **Vistas (`modules/<modulo>/index.php`, `crear.php`, `editar.php`):** Estructura HTML5 + Tailwind CSS que únicamente pinta variables preparadas usando `e()`. Prohibido escribir consultas SQL (`prepare`, `query`, `PDO`), lógica de procesamiento `$_POST` o etiquetas `<script>` incrustadas.
+- **Comportamiento (`assets/js/<modulo>.js`):** JavaScript Vanilla modular con `// @ts-check` en la primera línea, cargado con `defer` desde `includes/footer.php`. Prohibido usar atributos inline (`onclick="..."`, `onchange="..."`) en el HTML; todo evento se enlaza con `addEventListener`.
+- **Principio DRY (Cero código repetitivo):** Toda función compartida (conexión PDO, escape XSS, CSRF, formato en `Bs.`, cálculo de saldo 3FN, guardia de roles y plantilla visual) se centraliza en `config/` e `includes/`.
