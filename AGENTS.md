@@ -44,3 +44,12 @@
   1. **Encabezado de archivo (1-2 líneas):** Indica brevemente el propósito del archivo y su Caso de Uso (`CU-XX`).
   2. **Funciones y bloques clave (1 línea):** Explica de forma concisa qué hace la función o el bloque (ejemplo: `// Calcula el saldo disponible sumando entradas y restando salidas/mermas.`).
   3. **Reglas de negocio en SQL/PHP (1 línea):** Aclara únicamente validaciones no obvias (ejemplo: `// En mermas el proveedor va NULL porque no corresponde a una compra.`).
+
+## 8. Protocolo de Alerta en Archivos Críticos y Selección de Modelo
+- **Clasificación de Archivos Sensibles (Nivel Crítico):**
+  1. **Base de datos:** `sql/schema_3fn.sql` y cualquier migración o alteración de tablas.
+  2. **Seguridad y núcleo:** `config/conexion.php`, `includes/auth_guard.php`, `includes/helpers.php` (CSRF, XSS, cálculo de saldo 3FN) y `modules/auth/*`.
+  3. **Lógica transaccional y respaldos:** `modules/movimientos/procesar.php` (`CU-06`), `modules/despachos/procesar.php` (`CU-07`) y `modules/respaldos/*` (`CU-12`).
+- **Regla de Detención Preventiva (Alerta antes de editar):**
+  - Si una instrucción solicita crear o modificar alguno de los archivos críticos anteriores y el agente opera con un modelo rápido/cotidiano (**Gemini 4 Hydrogen** o **Flash**), **debe detenerse antes de escribir código**, alertar explícitamente qué archivo sensible se va a tocar y recomendar cambiar a **Gemini 4 Neon** (o **Argon / Pro con Pensamiento Alto**), pidiendo confirmación antes de proceder.
+  - Si la tarea involucra únicamente archivos estándar (plantillas HTML/Tailwind, catálogos CRUD `CU-02` a `CU-05`, vistas de reportes o JS de interfaz), puede ejecutarse directamente con **Gemini 4 Hydrogen** (Pensamiento Bajo/Medio) para conservar la cuota semanal de Neon.
