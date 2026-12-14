@@ -28,6 +28,12 @@ Antigravity debe mapear cada caso de uso de `diagramas_correcciones/` con su res
 
 ## 4. Separación Estricta de Capas (MVC Simplificado) y Principio DRY
 - **Controladores (`procesar.php`, `api_*.php`):** PHP 8 puro. Validan sesión y CSRF, ejecutan PDO, guardan mensajes flash y redirigen (PRG). Prohibido emitir HTML.
-- **Vistas (`index.php`, `crear.php`, `editar.php`):** HTML5 + Tailwind CSS usando `e()` para escapar variables preparadas. Prohibido escribir SQL (`prepare`, `query`, `PDO`), procesar `$_POST` o incrustar `<script>`.
+- **Vistas (`index.php`, `crear.php`, `editar.php`):** Conservan extensión `.php` solo para `auth_guard.php`, `include` de plantillas y `e()`. Por dentro son HTML5 + Tailwind CSS; prohibido escribir SQL (`prepare`, `query`, `PDO`), procesar `$_POST` o incrustar `<script>`.
 - **Comportamiento (`assets/js/<modulo>.js`):** JS Vanilla modular con `// @ts-check` en línea 1, cargado con `defer` desde `includes/footer.php`. Prohibido usar eventos inline (`onclick`, `onchange`); enlazar siempre con `addEventListener`.
-- **Principio DRY:** Centralizar conexión PDO, helpers (`e()`, `formatearBs()`, CSRF, flash, saldo 3FN), guardia de roles y layout compartido en `config/` e `includes/`.
+- **Centralización (Principio DRY):** Centralizar conexión PDO, helpers (`e()`, `formatearBs()`, CSRF, flash, saldo 3FN), guardia de roles y layout compartido en `config/` e `includes/`.
+
+## 5. Estándar de Comentarios Sobrios y Profesionales
+- Comentar `.php`, `.sql` y `.js` en español natural, directo y sin emojis ni adornos ASCII:
+  1. **Encabezado (1-2 líneas):** Propósito del archivo y Caso de Uso (`CU-XX`).
+  2. **Funciones y bloques clave (1 línea):** Qué hace la función o bloque de forma concisa.
+  3. **Reglas de negocio (1 línea):** Aclarar únicamente validaciones no obvias en SQL/PHP.

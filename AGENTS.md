@@ -35,6 +35,12 @@
 
 ## 6. Regla de Separación Estricta de Capas (MVC Simplificado) y DRY
 - **Controladores (`modules/<modulo>/procesar.php` y endpoints `api_*.php`):** PHP 8 puro. Reciben peticiones `POST`/`GET`, validan sesión y CSRF, ejecutan consultas PDO, guardan mensajes flash y redirigen (`POST-Redirect-GET`). Prohibido incluir etiquetas HTML.
-- **Vistas (`modules/<modulo>/index.php`, `crear.php`, `editar.php`):** Estructura HTML5 + Tailwind CSS que únicamente pinta variables preparadas usando `e()`. Prohibido escribir consultas SQL (`prepare`, `query`, `PDO`), lógica de procesamiento `$_POST` o etiquetas `<script>` incrustadas.
+- **Vistas (`modules/<modulo>/index.php`, `crear.php`, `editar.php`):** Conservarán extensión `.php` únicamente para ejecutar `auth_guard.php`, reutilizar plantillas (`include`) y pintar variables ya preparadas con `e()`. Por dentro serán HTML5 + Tailwind CSS; queda prohibido escribir consultas SQL (`prepare`, `query`, `PDO`), lógica de procesamiento `$_POST` o bloques `<script>` incrustados.
 - **Comportamiento (`assets/js/<modulo>.js`):** JavaScript Vanilla modular con `// @ts-check` en la primera línea, cargado con `defer` desde `includes/footer.php`. Prohibido usar atributos inline (`onclick="..."`, `onchange="..."`) en el HTML; todo evento se enlaza con `addEventListener`.
-- **Principio DRY (Cero código repetitivo):** Toda función compartida (conexión PDO, escape XSS, CSRF, formato en `Bs.`, cálculo de saldo 3FN, guardia de roles y plantilla visual) se centraliza en `config/` e `includes/`.
+- **Centralización (Principio DRY):** Toda utilidad compartida (conexión PDO, escape XSS, CSRF, formato en `Bs.`, cálculo de saldo 3FN y guardia de roles) vive una sola vez en `config/` e `includes/`.
+
+## 7. Estándar de Comentarios Sobrios y Profesionales
+- Todos los archivos `.php`, `.sql` y `.js` deben comentarse en español natural, directo y profesional (sin emojis, sin adornos ASCII extravagantes y sin bloques de texto innecesarios) para facilitar la lectura del equipo (Luis, Félix y Rusbel) y la defensa oral:
+  1. **Encabezado de archivo (1-2 líneas):** Indica brevemente el propósito del archivo y su Caso de Uso (`CU-XX`).
+  2. **Funciones y bloques clave (1 línea):** Explica de forma concisa qué hace la función o el bloque (ejemplo: `// Calcula el saldo disponible sumando entradas y restando salidas/mermas.`).
+  3. **Reglas de negocio en SQL/PHP (1 línea):** Aclara únicamente validaciones no obvias (ejemplo: `// En mermas el proveedor va NULL porque no corresponde a una compra.`).
