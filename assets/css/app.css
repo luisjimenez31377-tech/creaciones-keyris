@@ -388,3 +388,32 @@ dialog:not([open]) {
     .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .xl\:col-span-2 { grid-column: span 2 / span 2; }
 }
+
+/* Impresion limpia para reportes institucionales (CU-10) */
+@media print {
+    body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+    }
+
+    aside,
+    body > div > div > header,
+    footer,
+    #alerta-flash,
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    section, article {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+}
