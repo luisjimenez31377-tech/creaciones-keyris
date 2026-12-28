@@ -9,7 +9,7 @@ if (!defined('BASE_URL')) {
     exit;
 }
 
-$respaldos = is_array($respaldos ?? null) ? $respaldos : [];
+$respaldos = (isset($respaldos) && is_array($respaldos)) ? $respaldos : [];
 $totalExitosos = $totalExitosos ?? 0;
 $backupsEscribible = (bool) ($backupsEscribible ?? false);
 $respaldoHoyExiste = (bool) ($respaldoHoyExiste ?? false);
@@ -56,15 +56,13 @@ require __DIR__ . '/../../includes/header.php';
                     action="procesar.php"
                     method="POST"
                     data-confirm="¿Desea verificar y ejecutar el respaldo automático diario (CU-12) si aún no existe copia de hoy?"
-                    data-confirm-titulo="Verificación de respaldo diario"
-                >
+                    data-confirm-titulo="Verificación de respaldo diario">
                     <input type="hidden" name="csrf_token" value="<?php echo e($csrfToken); ?>">
                     <input type="hidden" name="accion" value="verificar_automatico">
                     <button
                         type="submit"
                         <?php echo !$backupsEscribible ? 'disabled' : ''; ?>
-                        class="w-full rounded-lg border border-indigo-700 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors"
-                    >
+                        class="w-full rounded-lg border border-indigo-700 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors">
                         Verificar Diario (CU-12)
                     </button>
                 </form>
@@ -73,15 +71,13 @@ require __DIR__ . '/../../includes/header.php';
                     action="procesar.php"
                     method="POST"
                     data-confirm="¿Desea generar un respaldo manual completo de la base de datos en este momento?"
-                    data-confirm-titulo="Generar respaldo manual"
-                >
+                    data-confirm-titulo="Generar respaldo manual">
                     <input type="hidden" name="csrf_token" value="<?php echo e($csrfToken); ?>">
                     <input type="hidden" name="accion" value="respaldo_manual">
                     <button
                         type="submit"
                         <?php echo !$backupsEscribible ? 'disabled' : ''; ?>
-                        class="w-full rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-600 transition-colors"
-                    >
+                        class="w-full rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-600 transition-colors">
                         Generar Respaldo Manual
                     </button>
                 </form>
@@ -153,8 +149,7 @@ require __DIR__ . '/../../includes/header.php';
                                     <?php if ($esExitoso && !empty($resp['existe_archivo'])): ?>
                                         <a
                                             href="<?php echo e(BASE_URL . '/modules/respaldos/descargar.php?id=' . (int) $resp['id_respaldo']); ?>"
-                                            class="rounded-lg border border-slate-200 px-3 py-1 text-xs font-medium text-indigo-700 hover:border-indigo-700 hover:bg-indigo-50 transition-colors"
-                                        >
+                                            class="rounded-lg border border-slate-200 px-3 py-1 text-xs font-medium text-indigo-700 hover:border-indigo-700 hover:bg-indigo-50 transition-colors">
                                             Descargar .SQL
                                         </a>
                                     <?php else: ?>

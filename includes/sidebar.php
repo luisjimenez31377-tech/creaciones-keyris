@@ -48,8 +48,7 @@ $seccionesMenu = [
 ?>
 <aside
     id="sidebar-principal"
-    class="fixed inset-y-0 left-0 z-30 w-64 -translate-x-full lg:translate-x-0 lg:static lg:inset-auto bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100 flex flex-col border-r border-slate-800 transition-transform duration-200"
->
+    class="fixed inset-y-0 left-0 z-30 w-64 -translate-x-full lg:translate-x-0 lg:static lg:inset-auto bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100 flex flex-col border-r border-slate-800 transition-transform duration-200">
     <div class="h-16 px-6 flex items-center justify-between border-b border-slate-800">
         <a href="<?php echo e(BASE_URL . '/modules/dashboard/index.php'); ?>" class="flex items-center gap-2.5 focus:outline-none">
             <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-700 border border-yellow-600 text-xs font-semibold tracking-wider text-white">
@@ -88,8 +87,7 @@ $seccionesMenu = [
                         <li>
                             <a
                                 href="<?php echo e(BASE_URL . $item['ruta']); ?>"
-                                class="flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors <?php echo e($clasesEnlace); ?>"
-                            >
+                                class="flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors <?php echo e($clasesEnlace); ?>">
                                 <?php echo e($item['texto']); ?>
                             </a>
                         </li>
@@ -101,6 +99,6 @@ $seccionesMenu = [
 
     <div class="px-5 py-4 border-t border-slate-800 text-xs text-slate-400">
         <p class="font-medium text-slate-300">Morón, Edo. Carabobo</p>
-        <p class="mt-0.5">Inventario 3FN &middot; PHP 8</p>
+        <p class="mt-0.5">Inventario &middot; PHP 8</p>
     </div>
 </aside>
